@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рекса и Светланская Пиццерия — Меню</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #fff8f0; color: #333; margin: 0; padding: 20px; }
+        h1 { color: #e63939; text-align: center; }
+        h2 { color: #e63939; text-align: center; margin: 30px 0 20px; }
+        .container { display: flex; gap: 25px; max-width: 1400px; margin: 0 auto; flex-wrap: wrap; }
+        .menu-grid { flex: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .cart { flex: 1; min-width: 320px; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.1); position: sticky; top: 20px; height: fit-content; }
+        .pizza-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 6px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .pizza-card:hover { transform: translateY(-8px); }
+        .pizza-card img { width: 100%; height: 220px; object-fit: cover; }
+        .info { padding: 18px; }
+        .price { font-size: 1.3em; color: #e63939; font-weight: bold; }
+        .btn { padding: 10px 16px; margin: 5px 3px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .btn-size { background: #ffd60a; color: #333; }
+        .btn-order { background: #e63939; color: white; width: 100%; padding: 14px; font-size: 1.1em; margin-top: 8px; }
+        .btn-order:hover, .btn-clear:hover { background: #c62828; }
+        .cart-item { padding: 10px 0; border-bottom: 1px solid #eee; }
+        .total { font-size: 1.5em; color: #e63939; font-weight: bold; text-align: center; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <h1>🍕 Рекса и Светланская Пиццерия</h1>
+    
+    <div class="container">
+        <!-- Меню -->
+        <div class="menu-grid">
+            <!-- Пицца 1 -->
+            <div class="pizza-card">
+                <img src="https://picsum.photos/id/1015/600/400" alt="Маргарита">
+                <div class="info">
+                    <h3>Маргарита</h3>
+                    <p>Томатный соус, моцарелла, базилик</p>
+                    <div class="price">Средняя — 490 ₽</div>
+                    <div class="price">Большая — 690 ₽</div>
+                    <button class="btn btn-size" onclick="addToCart('Маргарита Средняя', 490)">Добавить Среднюю</button>
+                    <button class="btn btn-size" onclick="addToCart('Маргарита Большая', 690)">Добавить Большую</button>
+                </div>
+            </div>
+
+            <!-- Пицца 2 -->
+            <div class="pizza-card">
+                <img src="https://picsum.photos/id/292/600/400" alt="Пепперони">
+                <div class="info">
+                    <h3>Пепперони</h3>
+                    <p>Томатный соус, моцарелла, острые колбаски</p>
+                    <div class="price">Средняя — 590 ₽</div>
+                    <div class="price">Большая — 790 ₽</div>
+                    <button class="btn btn-size" onclick="addToCart('Пепперони Средняя', 590)">Добавить Среднюю</button>
+                    <button class="btn btn-size" onclick="addToCart('Пепперони Большая', 790)">Добавить Большую</button>
+                </div>
+            </div>
+
+            <!-- Пицца 3 -->
+            <div class="pizza-card">
+                <img src="https://picsum.photos/id/431/600/400" alt="Четыре сыра">
+                <div class="info">
+                    <h3>Четыре сыра</h3>
+                    <p>Четыре вида сыра</p>
+                    <div class="price">Средняя — 650 ₽</div>
+                    <div class="price">Большая — 850 ₽</div>
+                    <button class="btn btn-size" onclick="addToCart('Четыре сыра Средняя', 650)">Добавить Среднюю</button>
+                    <button class="btn btn-size" onclick="addToCart('Четыре сыра Большая', 850)">Добавить Большую</button>
+                </div>
+            </div>
+
+            <!-- Добавьте остальные пиццы аналогично при необходимости -->
+        </div>
+
+        <!-- Корзина -->
+        <div class="cart">
+            <h2>🛒 Ваша корзина</h2>
+            <div id="cart-items"></div>
+            <div class="total" id="cart-total">Итого: 0 ₽</div>
+            
+            <button class="btn btn-order" onclick="placeOrder()">Оформить заказ</button>
+            <button class="btn btn-order" style="background:#666;" onclick="clearCart()">Очистить корзину</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCart();
+            alert(`✅ ${name} добавлено в корзину!`);
+        }
+
+        function updateCart() {
+            const itemsDiv = document.getElementById('cart-items');
+            itemsDiv.innerHTML = '';
+            
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                total += item.price;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <strong>${item.name}</strong><br>
+                    <span style="color:#e63939;">${item.price} ₽</span>
+                `;
+                itemsDiv.appendChild(itemDiv);
+            });
+            
+            document.getElementById('cart-total').textContent = `Итого: ${total} ₽`;
+        }
+
+        function clearCart() {
+            if (confirm('Очистить всю корзину?')) {
+                cart = [];
+                updateCart();
+            }
+        }
+
+        function placeOrder() {
+            if (cart.length === 0) {
+                alert('Корзина пуста!');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            alert(`🎉 Заказ оформлен!\n\nПозиций: ${cart.length}\nСумма: ${total} ₽\n\nНаш оператор свяжется с Вами для подтверждения адреса и оплаты.`);
+            // Здесь можно добавить сброс корзины
+            // cart = []; updateCart();
+        }
+    </script>
+</body>
+</html>
